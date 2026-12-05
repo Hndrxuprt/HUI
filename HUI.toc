@@ -1,8 +1,8 @@
-## Interface: 120105, 16001
+## Interface: 120107, 16001
 ## Title: |cFF30D1FFHUI|r (ex-ActionBarsEnhanced)
 ## IconTexture: Interface\AddOns\HUI\assets\icon
 ## Category: Action Bars
-## Version: 3.6.1
+## Version: 3.6.2
 ## SavedVariables: HUIDB
 ## SavedVariablesPerCharacter: HUI_FAKE_AURAS
 ## Notes: Modular UI framework by Hndrxuprt
