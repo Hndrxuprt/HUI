@@ -693,6 +693,7 @@ function HUI_CDMCustomItemMixin:GetChargesCooldownInfo()
         chargeInfo.duration = charges.cooldownDuration
         chargeInfo.currentCharges = charges.currentCharges
         chargeInfo.maxCharges = charges.maxCharges
+        chargeInfo.isActive = charges.isActive
         return chargeInfo
     end
 
@@ -859,11 +860,7 @@ function HUI_CDMCustomItemMixin:RefreshSpellCooldownInfo()
 
         -- 12.0.5 We are adding a new ignoreGCD parameter to APIs that construct and return duration objects for cooldowns.
 
-        if cooldownInfo.isActive or cooldownFrame:IsVisible() then
-            self.isOnChargeCooldown = true
-        else
-            self.isOnChargeCooldown = false
-        end
+        self.isOnChargeCooldown = chargeCooldownInfo.isActive or (chargeCooldownInfo.maxCharges == 1 and cooldownInfo.isActive)
 
         --cooldownFrame:SetAlphaFromBoolean((self.isOnAuraTimer == true) or (cooldownFrame.showGCDSwipe == false and (cooldownInfo.isOnGCD == true)), 0,1)
         if not self.isOnAuraTimer then
